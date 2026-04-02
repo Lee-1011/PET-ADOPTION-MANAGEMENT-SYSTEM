@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Mission - PawfectMatch</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <style>
+        /* Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            background-color: #fff;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 80px;
+            background: rgba(250,250,250,0.99);
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-area .main-nav {
+            min-height: 80px;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .header-area .main-nav .logo {
+            line-height: 80px;
+            color: #232d39;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .header-area .main-nav .logo em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .header-area .main-nav .nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-area .main-nav .nav li {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .header-area .main-nav .nav li a {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: #232d39;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            height: 40px;
+            line-height: 40px;
+            letter-spacing: 1px;
+        }
+
+        .header-area .main-nav .nav li a:hover {
+            color: #ed563b;
+        }
+
+        .header-area .main-nav .nav li:last-child a {
+            display: inline-block;
+            font-size: 13px;
+            padding: 11px 17px;
+            background-color: #ed563b;
+            color: #fff;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0px;
+            text-transform: uppercase;
+            transition: all .3s;
+            height: auto;
+            line-height: 20px;
+            border-radius: 3px;
+        }
+
+        .header-area .main-nav .nav li:last-child a:hover {
+            background-color: #f9735b;
+        }
+
+        /* Hero Section */
+        .mission-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/mission-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .mission-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .mission-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .mission-hero h1 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .mission-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Mission Content */
+        .mission-content {
+            padding: 80px 0;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #7a7a7a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .mission-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            padding: 30px;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .mission-card-content h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 15px;
+        }
+
+        .mission-card-content p {
+            font-size: 14px;
+            color: #7a7a7a;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .mission-card-content .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(145deg, #ed563b, #ff6b4a);
+            color: white;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .mission-card-content .btn:hover {
+            background: linear-gradient(145deg, #ff6b4a, #ed563b);
+            box-shadow: 0 8px 25px rgba(237, 86, 59, 0.3);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #ed563b 0%, #ff6b4a 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/images/cta-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .cta-section h2 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn.primary {
+            background: linear-gradient(145deg, #ed563b, #ff6b4a);
+            color: white;
+        }
+
+        .cta-btn.primary:hover {
+            background: linear-gradient(145deg, #ff6b4a, #ed563b);
+            box-shadow: 0 8px 25px rgba(237, 86, 59, 0.3);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .cta-btn.secondary:hover {
+            background: white;
+            color: #232d39;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #232d39;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .mission-hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-area .main-nav {
+                padding: 0 20px;
+            }
+
+            .header-area .main-nav .logo {
+                font-size: 24px;
+            }
+
+            .mission-hero {
+                height: 300px;
+            }
+
+            .mission-hero h1 {
+                font-size: 30px;
+            }
+
+            .mission-hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mission-hero {
+                height: 250px;
+                margin-top: 60px;
+            }
+
+            .mission-content, .stats-section, .cta-section {
+                padding: 60px 0;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cta-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-area">
+        <div class="main-nav">
+            <a href="index.html" class="logo">
+                Pawfect<em>Match</em>
+            </a>
+            <ul class="nav">
+                <li><a href="index.html#top">Home</a></li>
+                <li><a href="index.html#features">About</a></li>
+                <li><a href="index.html#our-classes">Adoption</a></li>
+                <li><a href="index.html#donate">Donate</a></li>
+                <li><a href="index.html#contact-us">Contact</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="mission-hero">
+        <div class="mission-hero-content">
+            <h1>Our <em>Mission</em> & Vision</h1>
+            <p>Every paw deserves a loving home. We're committed to making that a reality through rescue, rehabilitation, and rehoming.</p>
+            <a href="#our-mission" class="cta-btn primary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Mission Content -->
+    <section class="mission-content" id="our-mission">
+        <div class="container">
+            <div class="section-title">
+                <h2>What <em>Drives</em> Us</h2>
+                <p>At PawfectMatch, we're more than just an adoption service. We're a movement dedicated to transforming the lives of animals and the people who love them.</p>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-card-content">
+                        <h3>Rescue & Rehabilitation</h3>
+                        <p>We provide immediate care and medical attention to abandoned, abused, and neglected animals, giving them a second chance at life.</p>
+                    </div>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-card-content">
+                        <h3>Perfect Matches</h3>
+                        <p>Our adoption process focuses on creating lasting bonds between pets and families through careful matching and support.</p>
+                    </div>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-card-content">
+                        <h3>Education & Advocacy</h3>
+                        <p>We work to change perceptions about pet adoption and promote responsible pet ownership through community programs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Our <em>Core</em> Values</h2>
+                <p>These principles guide everything we do at PawfectMatch and shape our approach to animal welfare.</p>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-card-content">
+                        <h3>Compassion</h3>
+                        <p>We treat every animal with the kindness and respect they deserve, understanding their unique needs and histories.</p>
+                    </div>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-card-content">
+                        <h3>Integrity</h3>
+                        <p>We're transparent in our operations and honest in our communications with adopters, donors, and the community.</p>
+                    </div>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-card-content">
+                        <h3>Community</h3>
+                        <p>We believe in the power of people coming together to create positive change for animals in need.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2>Our Impact <em>By The Numbers</em></h2>
+            <p>Since our founding, we've made a tangible difference in the lives of countless animals and families.</p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">2,500+</div>
+                    <div class="stat-label">Animals Rescued</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1,800+</div>
+                    <div class="stat-label">Successful Adoptions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">Volunteers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Adoption Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to <em>Join</em> Our Mission?</h2>
+            <p>Whether you want to adopt, volunteer, or support our work, there are many ways to get involved and make a difference.</p>
+            
+            <div class="cta-buttons">
+                <a href="index.html#donate" class="cta-btn primary">Donate Now</a>
+                <a href="signup.html" class="cta-btn secondary">Become a Volunteer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PawfectMatch. All Rights Reserved. | <a href="#" style="color: #ed563b;">Privacy Policy</a> | <a href="#" style="color: #ed563b;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            } else {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

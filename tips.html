@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care Tips - PawfectMatch</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            background-color: #fff;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 80px;
+            background: rgba(250,250,250,0.99);
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-area .main-nav {
+            min-height: 80px;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .header-area .main-nav .logo {
+            line-height: 80px;
+            color: #232d39;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .header-area .main-nav .logo em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .header-area .main-nav .nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-area .main-nav .nav li {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .header-area .main-nav .nav li a {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: #232d39;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            height: 40px;
+            line-height: 40px;
+            letter-spacing: 1px;
+        }
+
+        .header-area .main-nav .nav li a:hover {
+            color: #ed563b;
+        }
+
+        .header-area .main-nav .nav li:last-child a {
+            display: inline-block;
+            font-size: 13px;
+            padding: 11px 17px;
+            background-color: #ed563b;
+            color: #fff;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0px;
+            text-transform: uppercase;
+            transition: all .3s;
+            height: auto;
+            line-height: 20px;
+            border-radius: 3px;
+        }
+
+        .header-area .main-nav .nav li:last-child a:hover {
+            background-color: #f9735b;
+        }
+
+        /* Hero Section */
+        .tips-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/tips-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .tips-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .tips-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .tips-hero h1 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .tips-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Tips Content */
+        .tips-content {
+            padding: 80px 0;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #7a7a7a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tips-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .category-header {
+            background: linear-gradient(145deg, #ed563b, #ff6b4a);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-header i {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .category-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .category-content {
+            padding: 30px;
+        }
+
+        .tip-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tip-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .tip-item h4 {
+            font-size: 18px;
+            color: #232d39;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-item h4 i {
+            color: #ed563b;
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .tip-item p {
+            font-size: 14px;
+            color: #7a7a7a;
+            line-height: 1.6;
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            background: linear-gradient(135deg, #ed563b 0%, #ff6b4a 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .emergency-section .section-title h2 {
+            color: white;
+        }
+
+        .emergency-section .section-title h2 em {
+            color: #232d39;
+        }
+
+        .emergency-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .emergency-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 30px 0;
+            display: inline-block;
+            background: white;
+            color: #ed563b;
+            padding: 15px 30px;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #232d39;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .tips-hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-area .main-nav {
+                padding: 0 20px;
+            }
+
+            .header-area .main-nav .logo {
+                font-size: 24px;
+            }
+
+            .tips-hero {
+                height: 300px;
+            }
+
+            .tips-hero h1 {
+                font-size: 30px;
+            }
+
+            .tips-hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .emergency-number {
+                font-size: 28px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tips-hero {
+                height: 250px;
+                margin-top: 60px;
+            }
+
+            .tips-content, .emergency-section {
+                padding: 60px 0;
+            }
+
+            .tips-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .emergency-number {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-area">
+        <div class="main-nav">
+            <a href="index.html" class="logo">
+                Pawfect<em>Match</em>
+            </a>
+            <ul class="nav">
+                <li><a href="index.html#top">Home</a></li>
+                <li><a href="index.html#features">About</a></li>
+                <li><a href="index.html#our-classes">Adoption</a></li>
+                <li><a href="index.html#donate">Donate</a></li>
+                <li><a href="index.html#contact-us">Contact</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="tips-hero">
+        <div class="tips-hero-content">
+            <h1>Pet Care <em>Tips</em></h1>
+            <p>Expert advice to help you provide the best care for your furry, feathered, or scaled family members.</p>
+            <a href="#tips-content" class="cta-btn primary">View Tips</a>
+        </div>
+    </section>
+
+    <!-- Tips Content -->
+    <section class="tips-content" id="tips-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Essential <em>Guidance</em></h2>
+                <p>Whether you're a first-time pet owner or a seasoned animal lover, these tips will help you keep your pets happy and healthy.</p>
+            </div>
+
+            <div class="tips-categories">
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-dog"></i>
+                        <h3>Dog Care</h3>
+                    </div>
+                    <div class="category-content">
+                        <div class="tip-item">
+                            <h4><i class="fas fa-bone"></i> Nutrition & Feeding</h4>
+                            <p>Feed high-quality dog food appropriate for your dog's age, size, and activity level. Provide fresh water at all times and avoid human foods that can be toxic to dogs like chocolate, grapes, and onions.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4><i class="fas fa-walking"></i> Exercise Requirements</h4>
+                            <p>Most dogs need at least 30 minutes to 2 hours of exercise daily. Adjust based on breed, age, and health. Regular walks plus playtime help maintain physical and mental health.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4><i class="fas fa-shield-alt"></i> Grooming & Hygiene</h4>
+                            <p>Brush your dog regularly to reduce shedding and prevent mats. Bathe every 4-6 weeks with dog shampoo. Trim nails monthly and clean ears weekly to prevent infections.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-cat"></i>
+                        <h3>Cat Care</h3>
+                    </div>
+                    <div class="category-content">
+                        <div class="tip-item">
+                            <h4><i class="fas fa-fish"></i> Dietary Needs</h4>
+                            <p>Cats are obligate carnivores needing meat-based diets. Provide both wet and dry food, with fresh water always available. Avoid milk as many cats are lactose intolerant.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4><i class="fas fa-toilet"></i> Litter Box Maintenance</h4>
+                            <p>Scoop daily and change litter completely weekly. Have one more litter box than the number of cats (e.g., 2 boxes for 1 cat). Place in quiet, accessible locations.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4><i class="fas fa-home"></i> Environmental Enrichment</h4>
+                            <p>Provide scratching posts, climbing trees, and interactive toys. Rotate toys to prevent boredom. Create vertical spaces and hiding spots to satisfy their climbing instincts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-paw"></i>
+                        <h3>Small Pets</h3>
+                    </div>
+                    <div class="category-content">
+                        <div class="tip-item">
+                            <h4><i class="fas fa-carrot"></i> Rabbit Care</h4>
+                            <p>Feed unlimited hay, fresh greens, and limited pellets. Provide chew toys to prevent dental issues. Keep in spacious enclosures with daily exercise time outside the cage.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4><i class="fas fa-kiwi-bird"></i> Bird Care</h4>
+                            <p>Offer varied diet of pellets, fresh fruits/veggies, and seeds. Provide toys and perches of different sizes. Ensure 10-12 hours of sleep in a quiet, dark environment.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4><i class="fas fa-hamster"></i> Rodent Care</h4>
+                            <p>Use appropriate bedding changed weekly. Provide chew toys for dental health. Keep cages in stable temperatures away from drafts and direct sunlight.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Emergency <em>Care</em></h2>
+                <p>Know what to do in case of a pet emergency</p>
+            </div>
+            <div class="emergency-content">
+                <p>If your pet shows any of these symptoms, seek veterinary care immediately:</p>
+                <ul style="text-align: left; max-width: 600px; margin: 20px auto;">
+                    <li>Difficulty breathing or choking</li>
+                    <li>Seizures or loss of consciousness</li>
+                    <li>Severe bleeding or trauma</li>
+                    <li>Ingestion of toxic substances</li>
+                    <li>Sudden paralysis or inability to stand</li>
+                </ul>
+                <div class="emergency-number">
+                    <i class="fas fa-phone-alt"></i> 24/7 Emergency: 03-1234 5678
+                </div>
+                <p>Keep your veterinarian's number and the nearest emergency clinic handy at all times.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PawfectMatch. All Rights Reserved. | <a href="#" style="color: #ed563b;">Privacy Policy</a> | <a href="#" style="color: #ed563b;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            } else {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Browse our wonderful selection of cats available for adoption at Pawfect Match">
+    <meta name="author" content="">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	
+	<link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <title>Meet Our Cats - Pawfect Match</title>
+    
+    <style>
+        /* Success Message Styles */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-modal {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.5s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-modal .success-icon {
+    font-size: 60px;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.success-modal h2 {
+    color: #232d39;
+    margin-bottom: 15px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.success-modal p {
+    color: #7a7a7a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.success-modal .application-id {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #232d39;
+}
+
+.success-modal .close-btn {
+    background: #ed563b;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.success-modal .close-btn:hover {
+    background: #ff6b4a;
+    transform: translateY(-2px);
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Color Updates - Black instead of white */
+        /* Logo color - change from white to black */
+        .header-area .main-nav .logo {
+          line-height: 80px;
+          color: #232d39; /* Changed from #fff to dark color */
+          font-size: 32px;
+          font-weight: 800;
+          text-transform: uppercase;
+          float: left;
+          -webkit-transition: all 0.3s ease 0s;
+          -moz-transition: all 0.3s ease 0s;
+          -o-transition: all 0.3s ease 0s;
+          transition: all 0.3s ease 0s;
+        }
+
+        /* Navigation links color - change from white to black */
+        .header-area .main-nav .nav li a {
+          display: block;
+          font-weight: 500;
+          font-size: 13px;
+          color: #232d39; /* Changed from #fff to dark color */
+          text-transform: uppercase;
+          -webkit-transition: all 0.3s ease 0s;
+          -moz-transition: all 0.3s ease 0s;
+          -o-transition: all 0.3s ease 0s;
+          transition: all 0.3s ease 0s;
+          height: 40px;
+          line-height: 40px;
+          border: transparent;
+          letter-spacing: 1px;
+        }
+
+        /* Optional: Add background to header for better visibility */
+        .header-area {
+          position: absolute;
+          top: 0px;
+          left: 0px;
+          right: 0px;
+          z-index: 100;
+          height: 80px;
+          background: rgba(255, 255, 255, 0.95); /* Changed from transparent to semi-white */
+          -webkit-transition: all .5s ease 0s;
+          -moz-transition: all .5s ease 0s;
+          -o-transition: all .5s ease 0s;
+          transition: all .5s ease 0s;
+          backdrop-filter: blur(10px);
+        }
+
+        /* Keep the existing background-header styles (after scrolling) unchanged */
+        .background-header .logo,
+        .background-header .main-nav .nav li a {
+          color: #232d39!important;
+        }
+
+        /* Mobile responsive - ensure dark colors on mobile too */
+        @media (max-width: 767px) {
+          .header-area .main-nav .logo {
+            color: #232d39; /* Ensure dark color on mobile */
+          }
+          
+          .header-area {
+            background-color: rgba(255, 255, 255, 0.98);
+          }
+        }
+
+        /* Preloader Styles */
+        #js-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preloader-inner {
+            text-align: center;
+        }
+
+        .dot {
+            width: 20px;
+            height: 20px;
+            background: #ed563b;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 5px;
+            animation: bounce 1.4s ease-in-out infinite both;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .dots span {
+            width: 10px;
+            height: 10px;
+            background: #ed563b;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 3px;
+            animation: bounce 1.4s ease-in-out infinite both;
+        }
+
+        .dots span:nth-child(1) { animation-delay: -0.32s; }
+        .dots span:nth-child(2) { animation-delay: -0.16s; }
+        .dots span:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Main Cats Hero Section - Meet Our Cats */
+        .cats-hero {
+            background-color: #232d39;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('assets/images/cat-hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        /* Hero title styling */
+        .cats-hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        /* Orange accent for "CATS" */
+        .cats-hero h1 em {
+            font-style: normal;
+            color: #ed563b;
+            text-shadow: 2px 2px 4px rgba(237, 86, 59, 0.3);
+        }
+
+        .cats-hero p {
+            color: white !important;
+        }
+
+        /* Paragraph styling */
+        .cats-hero p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #ffffff;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Button container */
+        .cats-hero .main-button {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* Button styling */
+        .cats-hero .main-button a {
+            background: linear-gradient(45deg, #ed563b, #ff6b4a);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 0px; /* Changed from 50px to 5px for rectangular shape */
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(237, 86, 59, 0.3);
+            border: 2px solid transparent;
+        }
+
+        /* Button hover effect */
+        .cats-hero .main-button a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(237, 86, 59, 0.4);
+            background: linear-gradient(45deg, #ff6b4a, #ed563b);
+            color: white;
+            text-decoration: none;
+        }
+
+        .cats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #7a7a7a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .cat-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .cat-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cat-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cat-card:hover .cat-image img {
+            transform: scale(1.05);
+        }
+
+        .cat-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #ed563b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .cat-badge.new {
+            background-color: #28a745;
+        }
+
+        .cat-badge.senior {
+            background-color: #6f42c1;
+        }
+
+        .cat-badge.special {
+            background-color: #fd7e14;
+        }
+
+        .cat-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .cat-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 10px;
+        }
+
+        .cat-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .cat-meta span {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #7a7a7a;
+        }
+
+        .cat-meta i {
+            margin-right: 5px;
+            color: #ed563b;
+        }
+
+        .cat-description {
+            font-size: 14px;
+            color: #7a7a7a;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .cat-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #ed563b;
+            color: white;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            text-decoration: none;
+            margin-top: auto;
+        }
+
+        .cat-button:hover {
+            background-color: #ff6b4a;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Enhanced Adoption Process Styles with Orange Theme */
+        .adoption-process {
+            background: #ffffff;
+            padding: 80px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            max-width: 1200px;
+            width: 100%;
+            margin: 80px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .adoption-process::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ed563b, #ff6b4a, #fd7e14, #ff8c42, #ed563b);
+            background-size: 300% 300%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .adoption-section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .adoption-section-title h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .adoption-section-title h2 em {
+            font-style: normal;
+            background: linear-gradient(135deg, #ed563b, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .adoption-section-title p {
+            font-size: 18px;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Timeline Container */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Central Timeline Line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #ed563b, #ff6b4a);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(237, 86, 59, 0.3);
+        }
+
+        /* Timeline Steps */
+        .timeline-step {
+            position: relative;
+            margin: 80px 0;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .timeline-step:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-step:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-step:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-step:nth-child(4) { animation-delay: 0.8s; }
+        .timeline-step:nth-child(5) { animation-delay: 1.0s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Step Cards */
+        .step-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            width: 420px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.08),
+                0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #f1f5f9;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.15),
+                0 8px 25px rgba(237, 86, 59, 0.2);
+            border-color: #ed563b;
+        }
+
+        /* Left Side Cards */
+        .timeline-step:nth-child(odd) {
+            justify-content: flex-start;
+        }
+
+        .timeline-step:nth-child(odd) .step-card {
+            margin-right: 60px;
+        }
+
+        /* Right Side Cards */
+        .timeline-step:nth-child(even) {
+            justify-content: flex-end;
+        }
+
+        .timeline-step:nth-child(even) .step-card {
+            margin-left: 60px;
+        }
+
+        /* Step Numbers */
+        .step-number {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ed563b, #ff6b4a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 
+                0 8px 25px rgba(237, 86, 59, 0.4),
+                0 0 0 8px white,
+                0 0 0 12px rgba(237, 86, 59, 0.1);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step:hover .step-number {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 
+                0 12px 35px rgba(237, 86, 59, 0.5),
+                0 0 0 8px white,
+                0 0 0 15px rgba(237, 86, 59, 0.15);
+        }
+
+        /* Card Content */
+        .step-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ed563b, #ff6b4a);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(237, 86, 59, 0.2);
+        }
+
+        .step-card:hover .step-icon {
+            transform: scale(1.05) rotate(-3deg);
+            box-shadow: 0 12px 30px rgba(237, 86, 59, 0.3);
+        }
+
+        .step-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .step-description {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.6;
+            font-weight: 400;
+			text-align: justify;
+        }
+
+        .highlight {
+            font-weight: 600;
+            border: 1px solid rgba(237, 86, 59, 0.2);
+        }
+
+        /* Connection Lines */
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ed563b, #ff6b4a);
+            border-radius: 2px;
+        }
+
+        .timeline-step:nth-child(odd) .step-card::before {
+            right: -40px;
+        }
+
+        .timeline-step:nth-child(even) .step-card::before {
+            left: -40px;
+        }
+
+        /* Footer */
+        footer {
+            background: #ffff;
+            padding: 40px 0;
+            text-align: center;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .header-container {
+                padding: 0 20px;
+            }
+            
+            .nav-menu {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .cats-hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .timeline-line {
+                left: 30px;
+                transform: none;
+            }
+
+            .timeline-step {
+                justify-content: flex-start !important;
+                margin: 60px 0;
+            }
+
+            .timeline-step:nth-child(odd) .step-card,
+            .timeline-step:nth-child(even) .step-card {
+                margin-left: 80px;
+                margin-right: 0;
+                width: calc(100% - 80px);
+                max-width: 350px;
+            }
+
+            .step-number {
+                left: 30px;
+                transform: translate(-50%, -50%);
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+
+            .step-card::before {
+                left: -40px !important;
+                right: auto !important;
+                width: 30px;
+            }
+
+            .adoption-section-title h2 {
+                font-size: 32px;
+            }
+
+            .adoption-section-title p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-navigation {
+                gap: 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .cats-hero {
+                height: 300px;
+                margin-top: 80px;
+            }
+
+            .cats-hero h1 {
+                font-size: 30px;
+            }
+
+            .cats-hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .cat-image {
+                height: 220px;
+            }
+
+            .adoption-process {
+                margin: 60px 20px;
+                padding: 60px 30px;
+                border-radius: 20px;
+            }
+
+            .step-card {
+                padding: 25px;
+            }
+
+            .step-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .step-title {
+                font-size: 20px;
+            }
+
+            .step-description {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-container {
+                padding: 0 15px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .cats-hero {
+                height: 250px;
+                margin-top: 70px;
+            }
+
+            .cats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cat-image {
+                height: 200px;
+            }
+
+            .adoption-process {
+                margin: 40px 10px;
+                padding: 40px 20px;
+            }
+
+            .adoption-section-title h2 {
+                font-size: 28px;
+            }
+
+            .step-card {
+                padding: 20px;
+                width: calc(100% - 70px);
+            }
+
+            .timeline-step:nth-child(odd) .step-card,
+            .timeline-step:nth-child(even) .step-card {
+                margin-left: 70px;
+                max-width: none;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .loading .timeline-line {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+    
+<body>
+    <div id="successOverlay" class="success-overlay" style="display: none;">
+    <div class="success-modal">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Application Submitted!</h2>
+        <p>Thank you for your adoption application. We've received your information and will contact you within 2-3 business days.</p>
+        <div id="applicationId" class="application-id" style="display: none;">
+            Application ID: <span id="idNumber"></span>
+        </div>
+        <p>Please save your application ID for future reference.</p>
+        <button class="close-btn" onclick="closeSuccessModal()">Continue Browsing Cats</button>
+    </div>
+</div>
+    <!-- ***** Preloader Start ***** -->
+    <div id="js-preloader" class="js-preloader">
+        <div class="preloader-inner">
+            <span class="dot"></span>
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <!-- ***** Preloader End ***** -->
+    
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="index.html" class="logo">Pawfect<em> match</em></a>
+                        <!-- ***** Logo End ***** -->
+                       <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="index.html#top" class="active">Home</a></li>
+                            <li class="scroll-to-section"><a href="index.html#features">About</a></li>
+                            <li class="scroll-to-section"><a href="index.html#our-classes">Adoption</a></li>
+                            <li class="scroll-to-section"><a href="index.html#donate">Donate</a></li>
+                            <li class="scroll-to-section"><a href="index.html#contact-us">Contact</a></li>
+                            <li class="main-button"><a href="signup.html">Sign Up</a></li>
+                        </ul> 
+                        <a class="menu-trigger">
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ***** Header Area End ***** -->
+	
+    <!-- ***** Cats Hero Section ***** -->
+    <section class="cats-hero">
+        <div class="cats-hero-content">
+            <h1>Meet Our <em>Cats</em></h1>
+            <p>From playful kittens to dignified seniors, our cats are waiting to find their forever homes. Each has a unique personality ready to enrich your life.</p>
+            <div class="main-button">
+                <a href="#available-cats">View Available Cats</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Available Cats Section ***** -->
+    <section class="cats-container" id="available-cats">
+        <div class="section-title">
+            <h2>Cats <em>Available</em> for Adoption</h2>
+            <p>All our cats are spayed/neutered, vaccinated, and health-checked to ensure they're ready to become part of your family.</p>
+        </div>
+
+        <div class="cats-grid">
+            <!-- Cat 1 -->
+            <div class="cat-card" data-category="adult medium">
+                <div class="cat-image">
+                    <img src="assets/images/cat/abyssinian-cat__1_.webp" alt="Abyssinian Cat">
+                    <span class="cat-badge">Popular</span>
+                </div>
+                <div class="cat-content">
+                    <h3>Milo</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> Abyssinian</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 2 years</span>
+                    </div>
+                    <p class="cat-description">Milo is an energetic and curious cat who loves to explore. He's very social and enjoys interactive play.</p>
+                    <a href="meetcat2.html?id=1" class="cat-button">Meet Milo</a>
+                </div>
+            </div>
+
+            <!-- Cat 2 -->
+            <div class="cat-card" data-category="kitten small">
+                <div class="cat-image">
+                    <img src="assets/images/cat/American_Bobtail.webp" alt="American Bobtail">
+                    <span class="cat-badge new">New</span>
+                </div>
+                <div class="cat-content">
+                    <h3>Luna</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> American Bobtail</span>
+                        <span><i class="fa fa-venus-mars"></i> Female</span>
+                        <span><i class="fa fa-birthday-cake"></i> 4 months</span>
+                    </div>
+                    <p class="cat-description">Luna is a playful kitten with a distinctive short tail. She's affectionate and loves cuddle sessions.</p>
+                    <a href="meetcat2.html?id=2" class="cat-button">Meet Luna</a>
+                </div>
+            </div>
+
+            <!-- Cat 3 -->
+            <div class="cat-card" data-category="adult medium">
+                <div class="cat-image">
+                    <img src="assets/images/cat/American_Curl_Cat-resize.webp" alt="American Curl Cat">
+                </div>
+                <div class="cat-content">
+                    <h3>Oliver</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> American Curl</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 3 years</span>
+                    </div>
+                    <p class="cat-description">Oliver has unique curled ears and a gentle personality. He's calm and enjoys quiet environments.</p>
+                    <a href="meetcat2.html?id=3" class="cat-button">Meet Oliver</a>
+                </div>
+            </div>
+
+            <!-- Cat 4 -->
+            <div class="cat-card" data-category="senior medium">
+                <div class="cat-image">
+                    <img src="assets/images/cat/american_shorthair_cat_breed.webp" alt="American Shorthair">
+                    <span class="cat-badge senior">Senior</span>
+                </div>
+                <div class="cat-content">
+                    <h3>Bella</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> American Shorthair</span>
+                        <span><i class="fa fa-venus-mars"></i> Female</span>
+                        <span><i class="fa fa-birthday-cake"></i> 9 years</span>
+                    </div>
+                    <p class="cat-description">Bella is a sweet senior cat looking for a quiet home. She's low-maintenance and loves gentle pets.</p>
+                    <a href="meetcat2.html?id=4" class="cat-button">Meet Bella</a>
+                </div>
+            </div>
+
+            <!-- Cat 5 -->
+            <div class="cat-card" data-category="adult medium">
+                <div class="cat-image">
+                    <img src="assets/images/cat/balinese-cat.webp" alt="Balinese Cat">
+                </div>
+                <div class="cat-content">
+                    <h3>Leo</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> Balinese</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 4 years</span>
+                    </div>
+                    <p class="cat-description">Leo is a vocal and intelligent cat who forms strong bonds with his humans. He's very people-oriented.</p>
+                    <a href="meetcat2.html?id=5" class="cat-button">Meet Leo</a>
+                </div>
+            </div>
+
+            <!-- Cat 6 -->
+            <div class="cat-card" data-category="kitten small">
+                <div class="cat-image">
+                    <img src="assets/images/cat/bengal_cat__1_.webp" alt="Bengal Cat">
+                    <span class="cat-badge new">New</span>
+                </div>
+                <div class="cat-content">
+                    <h3>Zoe</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> Bengal</span>
+                        <span><i class="fa fa-venus-mars"></i> Female</span>
+                        <span><i class="fa fa-birthday-cake"></i> 6 months</span>
+                    </div>
+                    <p class="cat-description">Zoe is an active kitten with beautiful markings. She needs plenty of playtime and stimulation.</p>
+                    <a href="meetcat2.html?id=6" class="cat-button">Meet Zoe</a>
+                </div>
+            </div>
+
+            <!-- Cat 7 -->
+            <div class="cat-card" data-category="adult special">
+                <div class="cat-image">
+                    <img src="assets/images/cat/birman_cat.webp" alt="Birman Cat">
+                    <span class="cat-badge special">Special Needs</span>
+                </div>
+                <div class="cat-content">
+                    <h3>Simba</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> Birman</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 5 years</span>
+                    </div>
+                    <p class="cat-description">Simba has a mild heart condition but is otherwise healthy. He's extremely affectionate and gentle.</p>
+                    <a href="meetcat2.html?id=7" class="cat-button">Meet Simba</a>
+                </div>
+            </div>
+
+            <!-- Cat 8 -->
+            <div class="cat-card" data-category="adult medium">
+                <div class="cat-image">
+                    <img src="assets/images/cat/british-shorthair-cat__1_.webp" alt="British Shorthair">
+                </div>
+                <div class="cat-content">
+                    <h3>Chloe</h3>
+                    <div class="cat-meta">
+                        <span><i class="fa fa-paw"></i> British Shorthair</span>
+                        <span><i class="fa fa-venus-mars"></i> Female</span>
+                        <span><i class="fa fa-birthday-cake"></i> 2 years</span>
+                    </div>
+                    <p class="cat-description">Chloe is a calm and dignified cat with plush fur. She enjoys being near her humans but isn't overly demanding.</p>
+                    <a href="meetcat2.html?id=8" class="cat-button">Meet Chloe</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Enhanced Adoption Process Section ***** -->
+    <section class="adoption-process">
+        <div class="adoption-section-title">
+            <h2>Our Adoption <em>Process</em></h2>
+            <p>We make the adoption process simple and straightforward to ensure the best matches between cats and families. Follow these five easy steps to find your perfect feline companion.</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <!-- Step 1 -->
+            <div class="timeline-step">
+                <div class="step-number">1</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="step-title">Browse Cats</h3>
+                    <p class="step-description">
+                        View our <span class="highlight">available cats</span> online or visit our shelter to meet them in person. Take your time to find the right match for your lifestyle and preferences.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="timeline-step">
+                <div class="step-number">2</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="step-title">Application</h3>
+                    <p class="step-description">
+                        Complete our comprehensive <span class="highlight">adoption application</span> form. This helps us understand your living situation, experience with cats, and what you're looking for in a companion.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="timeline-step">
+                <div class="step-number">3</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="step-title">Meet & Greet</h3>
+                    <p class="step-description">
+                        Schedule a <span class="highlight">personal meeting</span> with the cat you're interested in. We'll facilitate the introduction and observe how you and the cat interact together.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="timeline-step">
+                <div class="step-number">4</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="step-title">Home Visit</h3>
+                    <p class="step-description">
+                        For certain cats, we conduct a <span class="highlight">home assessment</span> to ensure your living environment is safe and suitable for their specific needs and temperament.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="timeline-step">
+                <div class="step-number">5</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="step-title">Welcome Home</h3>
+                    <p class="step-description">
+                        Complete the final paperwork, pay the <span class="highlight">adoption fee</span>, and take your new feline friend home! We provide ongoing support and care resources.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- ***** Footer Start ***** -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p>Copyright &copy; 2025 Pawfect Match</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="assets/js/jquery-2.1.0.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="assets/js/popper.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+
+    <!-- Plugins -->
+    <script src="assets/js/scrollreveal.min.js"></script>
+    <script src="assets/js/waypoints.min.js"></script>
+    <script src="assets/js/jquery.counterup.min.js"></script>
+    <script src="assets/js/imgfix.min.js"></script> 
+    <script src="assets/js/mixitup.js"></script> 
+    <script src="assets/js/accordions.js"></script>
+    
+    <!-- Global Init -->
+    <script src="assets/js/custom.js"></script>
+    
+    <script>
+        // Handle success message display
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const status = urlParams.get('status');
+    const applicationId = urlParams.get('id');
+    
+    if (status === 'success') {
+        showSuccessModal(applicationId);
+    }
+});
+
+function showSuccessModal(applicationId) {
+    const overlay = document.getElementById('successOverlay');
+    const idContainer = document.getElementById('applicationId');
+    const idNumber = document.getElementById('idNumber');
+    
+    if (applicationId) {
+        idContainer.style.display = 'block';
+        idNumber.textContent = applicationId;
+    }
+    
+    overlay.style.display = 'flex';
+    
+    // Prevent body scroll
+    document.body.style.overflow = 'hidden';
+}
+
+function closeSuccessModal() {
+    const overlay = document.getElementById('successOverlay');
+    overlay.style.display = 'none';
+    
+    // Restore body scroll
+    document.body.style.overflow = 'auto';
+    
+    // Clean URL parameters
+    const url = new URL(window.location);
+    url.searchParams.delete('status');
+    url.searchParams.delete('id');
+    window.history.replaceState({}, '', url);
+}
+
+// Close modal when clicking outside
+document.getElementById('successOverlay').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeSuccessModal();
+    }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('successOverlay').style.display === 'flex') {
+        closeSuccessModal();
+    }
+});
+        // Preloader
+        $(window).on('load', function() {
+            $('#js-preloader').fadeOut('slow', function() {
+                $(this).remove();
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        $('a[href^="#"]').on('click', function(event) {
+            var href = $(this).attr('href');
+            if (href.length > 1 && $(href).length) {
+                event.preventDefault();
+                $('html, body').stop().animate({
+                    scrollTop: $(href).offset().top - 100
+                }, 1000);
+            }
+        });
+
+        // Header background change on scroll
+        $(window).scroll(function() {
+            var scroll = $(window).scrollTop();
+            if (scroll >= 50) {
+                $('.header-area').addClass('background-header');
+            } else {
+                $('.header-area').removeClass('background-header');
+            }
+        });
+
+        // Mobile menu toggle
+        $('.menu-toggle').on('click', function() {
+            $('.mobile-nav').toggleClass('active');
+            $(this).find('i').toggleClass('fa-bars fa-times');
+        });
+
+        // Card hover effects
+        $('.cat-card').hover(
+            function() {
+                $(this).addClass('hovered');
+            },
+            function() {
+                $(this).removeClass('hovered');
+            }
+        );
+
+        // Enhanced scroll animations for adoption process
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const timelineSteps = document.querySelectorAll('.timeline-step');
+        
+        const stepObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        timelineSteps.forEach(step => {
+            stepObserver.observe(step);
+        });
+
+        // Add interactive hover effects
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const timelineStep = this.closest('.timeline-step');
+                const stepNumber = timelineStep.querySelector('.step-number');
+                
+                // Enhanced card animation
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+                
+                // Number scale effect
+                if (stepNumber) {
+                    stepNumber.style.transform = 'translate(-50%, -50%) scale(1.1)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const timelineStep = this.closest('.timeline-step');
+                const stepNumber = timelineStep.querySelector('.step-number');
+                
+                // Reset animations
+                this.style.transform = '';
+                
+                if (stepNumber) {
+                    stepNumber.style.transform = 'translate(-50%, -50%)';
+                }
+            });
+        });
+
+        // Progressive loading animation
+        window.addEventListener('load', () => {
+            const container = document.querySelector('.timeline-container');
+            container.classList.add('loading');
+            
+            setTimeout(() => {
+                container.classList.remove('loading');
+            }, 2000);
+        });
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', revealOnScroll);
+    </script>
+</body>
+
+</html>

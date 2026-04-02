@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories - PawfectMatch</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <style>
+        /* Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            background-color: #fff;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 80px;
+            background: rgba(250,250,250,0.99);
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-area .main-nav {
+            min-height: 80px;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .header-area .main-nav .logo {
+            line-height: 80px;
+            color: #232d39;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .header-area .main-nav .logo em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .header-area .main-nav .nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-area .main-nav .nav li {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .header-area .main-nav .nav li a {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: #232d39;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            height: 40px;
+            line-height: 40px;
+            letter-spacing: 1px;
+        }
+
+        .header-area .main-nav .nav li a:hover {
+            color: #ed563b;
+        }
+
+        .header-area .main-nav .nav li:last-child a {
+            display: inline-block;
+            font-size: 13px;
+            padding: 11px 17px;
+            background-color: #ed563b;
+            color: #fff;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0px;
+            text-transform: uppercase;
+            transition: all .3s;
+            height: auto;
+            line-height: 20px;
+            border-radius: 3px;
+        }
+
+        .header-area .main-nav .nav li:last-child a:hover {
+            background-color: #f9735b;
+        }
+
+        /* Hero Section */
+        .stories-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/success-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .stories-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .stories-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .stories-hero h1 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .stories-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Stories Content */
+        .stories-content {
+            padding: 80px 0;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #7a7a7a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%; /* Ensure cards have consistent height */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .story-image {
+            height: 280px; /* Fixed height for all story images */
+            overflow: hidden;
+            flex-shrink: 0; /* Prevent shrinking */
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures proper aspect ratio while filling container */
+            object-position: center; /* Centers the image */
+            transition: transform 0.5s ease;
+        }
+
+        .story-card:hover .story-image img {
+            transform: scale(1.05);
+        }
+
+        .story-content {
+            padding: 30px;
+            flex-grow: 1; /* Allow content to grow and fill remaining space */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-content h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 15px;
+        }
+
+        .story-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #ed563b;
+        }
+
+        .story-meta span {
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .story-meta i {
+            margin-right: 5px;
+        }
+
+        .story-content p {
+            font-size: 14px;
+            color: #7a7a7a;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1; /* Push button to bottom */
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: linear-gradient(135deg, #ed563b 0%, #ff6b4a 100%);
+            padding: 80px 0;
+            color: #232d39;
+        }
+
+        .testimonials-section .section-title h2 em {
+            color: white; /* Only change the "Families" text to white */
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Specific styling for Johnson and Sarah cards */
+        .testimonial-card:nth-child(1),
+        .testimonial-card:nth-child(2) {
+            background: white;
+            color: #232d39;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1.6;
+
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-text:before {
+            content: '"';
+            font-size: 60px;
+            color: rgba(255,255,255,0.5);
+            position: absolute;
+            left: -15px;
+            top: -20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            margin-right: 15px;
+            border: 3px solid white;
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/images/cta-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .cta-section h2 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn.primary {
+            background: linear-gradient(145deg, #ed563b, #ff6b4a);
+            color: white;
+        }
+
+        .cta-btn.primary:hover {
+            background: linear-gradient(145deg, #ff6b4a, #ed563b);
+            box-shadow: 0 8px 25px rgba(237, 86, 59, 0.3);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .cta-btn.secondary:hover {
+            background: white;
+            color: #232d39;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #232d39;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .stories-hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-area .main-nav {
+                padding: 0 20px;
+            }
+
+            .header-area .main-nav .logo {
+                font-size: 24px;
+            }
+
+            .stories-hero {
+                height: 300px;
+            }
+
+            .stories-hero h1 {
+                font-size: 30px;
+            }
+
+            .stories-hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+            }
+
+            .story-image {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stories-hero {
+                height: 250px;
+                margin-top: 60px;
+            }
+
+            .stories-content, .testimonials-section, .cta-section {
+                padding: 60px 0;
+            }
+
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cta-btn {
+                width: 100%;
+            }
+
+            .story-image {
+                height: 200px;
+            }
+
+            .testimonial-author {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .testimonial-author img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-area">
+        <div class="main-nav">
+            <a href="index.html" class="logo">
+                Pawfect<em>Match</em>
+            </a>
+            <ul class="nav">
+                <li><a href="index.html#top">Home</a></li>
+                <li><a href="index.html#features">About</a></li>
+                <li><a href="index.html#our-classes">Adoption</a></li>
+                <li><a href="index.html#donate">Donate</a></li>
+                <li><a href="index.html#contact-us">Contact</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="stories-hero">
+        <div class="stories-hero-content">
+            <h1>Happy <em>Tails</em></h1>
+            <p>Every adoption has a story. Read about the lives we've changed and the families we've created through PawfectMatch.</p>
+            <a href="#success-stories" class="cta-btn primary">Read Stories</a>
+        </div>
+    </section>
+
+    <!-- Stories Content -->
+    <section class="stories-content" id="success-stories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success <em>Stories</em></h2>
+                <p>These heartwarming tales showcase the incredible transformations that happen when pets find their perfect match.</p>
+            </div>
+
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="assets/images/success/pic1.webp" alt="Max the Labrador">
+                    </div>
+                    <div class="story-content">
+                        <h3>Max Finds His Forever Home</h3>
+                        <div class="story-meta">
+                            <span><i class="fa fa-calendar"></i> March 15, 2024</span>
+                            <span><i class="fa fa-user"></i> The Johnson Family</span>
+                        </div>
+                        <p>Max was found abandoned in a park, malnourished and scared. After months of rehabilitation at our center, he was adopted by the Johnson family. Now he enjoys daily walks, plenty of treats, and all the love he deserves.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="assets/images/success/pic2.jpg" alt="Luna the Cat">
+                    </div>
+                    <div class="story-content">
+                        <h3>Luna's Second Chance</h3>
+                        <div class="story-meta">
+                            <span><i class="fa fa-calendar"></i> February 2, 2024</span>
+                            <span><i class="fa fa-user"></i> Sarah Miller</span>
+                        </div>
+                        <p>Luna was rescued from a hoarding situation with 30 other cats. Shy at first, she blossomed in foster care. Sarah, a first-time cat owner, fell in love with Luna's gentle nature. Now Luna rules the apartment from her favorite sunny windowsill.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="assets/images/success/pic3.jpg" alt="Buddy the Beagle">
+                    </div>
+                    <div class="story-content">
+                        <h3>Buddy Helps Heal a Heart</h3>
+                        <div class="story-meta">
+                            <span><i class="fa fa-calendar"></i> January 10, 2024</span>
+                            <span><i class="fa fa-user"></i> Michael Thompson</span>
+                        </div>
+                        <p>After losing his previous dog, Michael wasn't sure he was ready to adopt again. Then he met Buddy, a senior beagle with a calm demeanor and soulful eyes. Their bond was instant, proving that love finds us when we need it most.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="assets/images/success/pic4.jpg" alt="Bella the Rabbit">
+                    </div>
+                    <div class="story-content">
+                        <h3>Bella Hops Into Happiness</h3>
+                        <div class="story-meta">
+                            <span><i class="fa fa-calendar"></i> December 5, 2023</span>
+                            <span><i class="fa fa-user"></i> The Chen Family</span>
+                        </div>
+                        <p>The Chens wanted to teach their children responsibility through pet ownership. Bella, a rescued rabbit, was the perfect fit. Now she enjoys a custom-built hutch and has become the family's beloved mascot.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="assets/images/success/pic5.jpeg" alt="Rocky the Pitbull">
+                    </div>
+                    <div class="story-content">
+                        <h3>Rocky's Remarkable Journey</h3>
+                        <div class="story-meta">
+                            <span><i class="fa fa-calendar"></i> November 20, 2023</span>
+                            <span><i class="fa fa-user"></i> David & Maria Rodriguez</span>
+                        </div>
+                        <p>Rocky was surrendered to a shelter with injuries from abuse. Our veterinary team nursed him back to health, and the Rodriguez family saw past his scars to his loving heart. Now he's a certified therapy dog bringing joy to hospitals.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="assets/images/success/pic6.jpg" alt="Mittens the Kitten">
+                    </div>
+                    <div class="story-content">
+                        <h3>Mittens Chooses Her Human</h3>
+                        <div class="story-meta">
+                            <span><i class="fa fa-calendar"></i> October 12, 2023</span>
+                            <span><i class="fa fa-user"></i> Emily Wilson</span>
+                        </div>
+                        <p>Emily came to our adoption event "just to look." But when tiny Mittens climbed onto her shoulder and purred in her ear, the decision was made. This feisty kitten has brought endless laughter to Emily's home.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>What <em>Families</em> Say</h2>
+                <p>Hear from the people whose lives have been changed by adopting through PawfectMatch.</p>
+            </div>
+
+            <div class="stories-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Adopting Max through PawfectMatch was the best decision we've ever made. The team helped us through every step of the process and ensured we were the perfect match for each other. He's brought so much joy to our family!
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/success/Johnson.jpg" alt="The Johnson Family">
+                        <div class="author-info">
+                            <h4>The Johnson Family</h4>
+                            <p>Adopted Max in 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        As a first-time cat owner, I was nervous about adoption. PawfectMatch provided all the resources I needed and matched me with Luna, who is absolutely perfect for my lifestyle. Their post-adoption support is incredible!
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/success/sarah.jpg" alt="Sarah Miller">
+                        <div class="author-info">
+                            <h4>Sarah Miller</h4>
+                            <p>Adopted Luna in 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Write <em>Your</em> Success Story?</h2>
+            <p>Browse our available pets today and start your journey toward finding your perfect match.</p>
+            
+            <div class="cta-buttons">
+                <a href="index.html#our-classes" class="cta-btn primary">View Pets</a>
+                <a href="signup.html" class="cta-btn secondary">Learn About Adoption</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PawfectMatch. All Rights Reserved. | <a href="#" style="color: #ed563b;">Privacy Policy</a> | <a href="#" style="color: #ed563b;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            } else {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

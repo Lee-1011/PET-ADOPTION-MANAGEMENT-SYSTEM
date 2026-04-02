@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Browse our wonderful selection of dogs available for adoption at Pawfect Match">
+    <meta name="author" content="">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	
+	<link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <title>Meet Our Dogs - Pawfect Match</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+		/* Updated Header Colors - Black before scrolling */
+
+		/* Logo color - change from white to black */
+		.header-area .main-nav .logo {
+		  line-height: 80px;
+		  color: #232d39; /* Changed from #fff to dark color */
+		  font-size: 32px;
+		  font-weight: 800;
+		  text-transform: uppercase;
+		  float: left;
+		  -webkit-transition: all 0.3s ease 0s;
+		  -moz-transition: all 0.3s ease 0s;
+		  -o-transition: all 0.3s ease 0s;
+		  transition: all 0.3s ease 0s;
+		}
+
+		/* Navigation links color - change from white to black */
+		.header-area .main-nav .nav li a {
+		  display: block;
+		  font-weight: 500;
+		  font-size: 13px;
+		  color: #232d39; /* Changed from #fff to dark color */
+		  text-transform: uppercase;
+		  -webkit-transition: all 0.3s ease 0s;
+		  -moz-transition: all 0.3s ease 0s;
+		  -o-transition: all 0.3s ease 0s;
+		  transition: all 0.3s ease 0s;
+		  height: 40px;
+		  line-height: 40px;
+		  border: transparent;
+		  letter-spacing: 1px;
+		}
+
+		/* Optional: Add background to header for better visibility */
+		.header-area {
+		  position: absolute;
+		  top: 0px;
+		  left: 0px;
+		  right: 0px;
+		  z-index: 100;
+		  height: 80px;
+		  background: rgba(255, 255, 255, 0.95); /* Changed from transparent to semi-white */
+		  -webkit-transition: all .5s ease 0s;
+		  -moz-transition: all .5s ease 0s;
+		  -o-transition: all .5s ease 0s;
+		  transition: all .5s ease 0s;
+		  backdrop-filter: blur(10px);
+		}
+
+		/* Keep the existing background-header styles (after scrolling) unchanged */
+		.background-header .logo,
+		.background-header .main-nav .nav li a {
+		  color: #232d39!important;
+		}
+
+        /* Preloader Styles */
+        #js-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preloader-inner {
+            text-align: center;
+        }
+
+        .dot {
+            width: 20px;
+            height: 20px;
+            background: #ed563b;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 5px;
+            animation: bounce 1.4s ease-in-out infinite both;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .dots span {
+            width: 10px;
+            height: 10px;
+            background: #ed563b;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 3px;
+            animation: bounce 1.4s ease-in-out infinite both;
+        }
+
+        .dots span:nth-child(1) { animation-delay: -0.32s; }
+        .dots span:nth-child(2) { animation-delay: -0.16s; }
+        .dots span:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+/* Dogs Hero Section - Fixed */
+.dogs-hero {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-top: 80px;
+    background-color: #232d39; /* Fallback */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('assets/images/dogs-hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Remove the duplicate hero styling and keep only this one */
+.dogs-hero h1 {
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.dogs-hero h1 em {
+    font-style: normal;
+    color: #ed563b;
+    text-shadow: 2px 2px 4px rgba(237, 86, 59, 0.3);
+}
+
+.dogs-hero p {
+    font-size: 20px;
+    line-height: 1.8;
+    color: #ffffff !important;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.dogs-hero .main-button {
+    display: inline-block;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.dogs-hero .main-button a {
+    background: linear-gradient(45deg, #ed563b, #ff6b4a);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 0px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(237, 86, 59, 0.3);
+    border: 2px solid transparent;
+    display: inline-block;
+}
+
+.dogs-hero .main-button a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(237, 86, 59, 0.4);
+    background: linear-gradient(45deg, #ff6b4a, #ed563b);
+    color: white;
+    text-decoration: none;
+}
+        .dogs-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .dogs-hero h1 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .dogs-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .dogs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #7a7a7a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .dogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .dog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .dog-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .dog-card:hover .dog-image img {
+            transform: scale(1.05);
+        }
+
+        .dog-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #ed563b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dog-badge.new {
+            background-color: #28a745;
+        }
+
+        .dog-badge.senior {
+            background-color: #6f42c1;
+        }
+
+        .dog-badge.special {
+            background-color: #fd7e14;
+        }
+
+        .dog-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .dog-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 10px;
+        }
+
+        .dog-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .dog-meta span {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #7a7a7a;
+        }
+
+        .dog-meta i {
+            margin-right: 5px;
+            color: #ed563b;
+        }
+
+        .dog-description {
+            font-size: 14px;
+            color: #7a7a7a;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .dog-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #ed563b;
+            color: white;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            text-decoration: none;
+            margin-top: auto;
+        }
+
+        .dog-button:hover {
+            background-color: #ff6b4a;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Enhanced Adoption Process Styles with Orange Theme */
+        .adoption-process {
+            background: #ffffff;
+            padding: 80px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            max-width: 1200px;
+            width: 100%;
+            margin: 80px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .adoption-process::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ed563b, #ff6b4a, #fd7e14, #ff8c42, #ed563b);
+            background-size: 300% 300%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .adoption-section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .adoption-section-title h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .adoption-section-title h2 em {
+            font-style: normal;
+            background: linear-gradient(135deg, #ed563b, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .adoption-section-title p {
+            font-size: 18px;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Timeline Container */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Central Timeline Line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #ed563b, #ff6b4a);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(237, 86, 59, 0.3);
+        }
+
+        /* Timeline Steps */
+        .timeline-step {
+            position: relative;
+            margin: 80px 0;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .timeline-step:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-step:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-step:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-step:nth-child(4) { animation-delay: 0.8s; }
+        .timeline-step:nth-child(5) { animation-delay: 1.0s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Step Cards */
+        .step-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            width: 420px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.08),
+                0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #f1f5f9;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.15),
+                0 8px 25px rgba(237, 86, 59, 0.2);
+            border-color: #ed563b;
+        }
+
+        /* Left Side Cards */
+        .timeline-step:nth-child(odd) {
+            justify-content: flex-start;
+        }
+
+        .timeline-step:nth-child(odd) .step-card {
+            margin-right: 60px;
+        }
+
+        /* Right Side Cards */
+        .timeline-step:nth-child(even) {
+            justify-content: flex-end;
+        }
+
+        .timeline-step:nth-child(even) .step-card {
+            margin-left: 60px;
+        }
+
+        /* Step Numbers */
+        .step-number {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ed563b, #ff6b4a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 
+                0 8px 25px rgba(237, 86, 59, 0.4),
+                0 0 0 8px white,
+                0 0 0 12px rgba(237, 86, 59, 0.1);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step:hover .step-number {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 
+                0 12px 35px rgba(237, 86, 59, 0.5),
+                0 0 0 8px white,
+                0 0 0 15px rgba(237, 86, 59, 0.15);
+        }
+
+        /* Card Content */
+        .step-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ed563b, #ff6b4a);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(237, 86, 59, 0.2);
+        }
+
+        .step-card:hover .step-icon {
+            transform: scale(1.05) rotate(-3deg);
+            box-shadow: 0 12px 30px rgba(237, 86, 59, 0.3);
+        }
+
+        .step-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .step-description {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.6;
+            font-weight: 400;
+			text-align: justify;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(237, 86, 59, 0.1), rgba(255, 107, 74, 0.1));
+            padding: 2px 8px;
+            border-radius: 6px;
+            color: #ed563b;
+            font-weight: 600;
+            border: 1px solid rgba(237, 86, 59, 0.2);
+        }
+
+        /* Connection Lines */
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ed563b, #ff6b4a);
+            border-radius: 2px;
+        }
+
+        .timeline-step:nth-child(odd) .step-card::before {
+            right: -40px;
+        }
+
+        .timeline-step:nth-child(even) .step-card::before {
+            left: -40px;
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffff;
+            padding: 40px 0;
+            text-align: center;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .header-container {
+                padding: 0 20px;
+            }
+            
+            .nav-menu {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dogs-hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .timeline-line {
+                left: 30px;
+                transform: none;
+            }
+
+            .timeline-step {
+                justify-content: flex-start !important;
+                margin: 60px 0;
+            }
+
+            .timeline-step:nth-child(odd) .step-card,
+            .timeline-step:nth-child(even) .step-card {
+                margin-left: 80px;
+                margin-right: 0;
+                width: calc(100% - 80px);
+                max-width: 350px;
+            }
+
+            .step-number {
+                left: 30px;
+                transform: translate(-50%, -50%);
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+
+            .step-card::before {
+                left: -40px !important;
+                right: auto !important;
+                width: 30px;
+            }
+
+            .adoption-section-title h2 {
+                font-size: 32px;
+            }
+
+            .adoption-section-title p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-navigation {
+                gap: 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .dogs-hero {
+                height: 300px;
+                margin-top: 80px;
+            }
+
+            .dogs-hero h1 {
+                font-size: 30px;
+            }
+
+            .dogs-hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .dog-image {
+                height: 220px;
+            }
+
+            .adoption-process {
+                margin: 60px 20px;
+                padding: 60px 30px;
+                border-radius: 20px;
+            }
+
+            .step-card {
+                padding: 25px;
+            }
+
+            .step-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .step-title {
+                font-size: 20px;
+            }
+
+            .step-description {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-container {
+                padding: 0 15px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .dogs-hero {
+                height: 250px;
+                margin-top: 70px;
+            }
+
+            .dogs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dog-image {
+                height: 200px;
+            }
+
+            .adoption-process {
+                margin: 40px 10px;
+                padding: 40px 20px;
+            }
+
+            .adoption-section-title h2 {
+                font-size: 28px;
+            }
+
+            .step-card {
+                padding: 20px;
+                width: calc(100% - 70px);
+            }
+
+            .timeline-step:nth-child(odd) .step-card,
+            .timeline-step:nth-child(even) .step-card {
+                margin-left: 70px;
+                max-width: none;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .loading .timeline-line {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+    
+<body>
+    <div id="top"></div>
+    <!-- ***** Preloader Start ***** -->
+    <div id="js-preloader" class="js-preloader">
+        <div class="preloader-inner">
+            <span class="dot"></span>
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <!-- ***** Preloader End ***** -->
+    
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="index.html" class="logo">Pawfect<em> match</em></a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="index.html#top">Home</a></li>
+                            <li class="scroll-to-section"><a href="index.html#features">About</a></li>
+                            <li class="scroll-to-section"><a href="index.html#our-classes">Adoption</a></li>
+                            <li class="scroll-to-section"><a href="index.html#donate">Donate</a></li>
+                            <li class="scroll-to-section"><a href="index.html#contact-us">Contact</a></li>
+                            <li class="main-button"><a href="signup.html">Sign Up</a></li>
+                        </ul>
+                        <a class="menu-trigger">
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ***** Header Area End ***** -->
+	
+<!-- ***** Dogs Hero Section ***** -->
+<section class="dogs-hero">
+    <div class="dogs-hero-content">
+        <h1>Meet Our <em>Dogs</em></h1>
+        <p>Each of our dogs has a unique personality and story. Browse our wonderful selection of dogs waiting for their forever homes.</p>
+        <div class="main-button">
+            <a href="#available-dogs">View Available Dogs</a>
+        </div>
+    </div>
+</section>
+
+    <!-- ***** Available Dogs Section ***** -->
+    <section class="dogs-container" id="available-dogs">
+        <div class="section-title">
+            <h2>Dogs <em>Available</em> for Adoption</h2>
+            <p>All our dogs are health-checked, vaccinated, and temperament-assessed to ensure they'll be a perfect match for your family.</p>
+        </div>
+
+        <div class="dogs-grid">
+            <!-- Dog 1 -->
+            <div class="dog-card" data-category="adult medium">
+                <div class="dog-image">
+                    <img src="assets/images/dog/Afghan_dog.jpg" alt="Afghan Hound">
+                    <span class="dog-badge">Popular</span>
+                </div>
+                <div class="dog-content">
+                    <h3>Max</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> Afghan Hound</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 3 years</span>
+                    </div>
+                    <p class="dog-description">Max is a gentle soul who loves long walks and cuddles on the couch. He's great with kids and other dogs.</p>
+                    <a href="meetdog2.html?id=1" class="dog-button">Meet Max</a>
+                </div>
+            </div>
+
+            <!-- Dog 2 -->
+            <div class="dog-card" data-category="puppy large">
+                <div class="dog-image">
+                    <img src="assets/images/dog/akita-americano.jpg" alt="American Akita">
+                    <span class="dog-badge new">New</span>
+                </div>
+                <div class="dog-content">
+                    <h3>Luna</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> American Akita</span>
+                        <span><i class="fa fa-venus-mars"></i> Female</span>
+                        <span><i class="fa fa-birthday-cake"></i> 6 months</span>
+                    </div>
+                    <p class="dog-description">Luna is a playful puppy with lots of energy. She's smart and eager to learn new tricks.</p>
+                    <a href="meetdog2.html?id=2" class="dog-button">Meet Luna</a>
+                </div>
+            </div>
+
+            <!-- Dog 3 -->
+            <div class="dog-card" data-category="adult large">
+                <div class="dog-image">
+                    <img src="assets/images/dog/Alaskan_Malamute.jpg" alt="Alaskan Malamute">
+                </div>
+                <div class="dog-content">
+                    <h3>Bear</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> Alaskan Malamute</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 4 years</span>
+                    </div>
+                    <p class="dog-description">Bear is a gentle giant who loves snow and cold weather. He's very loyal and protective of his family.</p>
+                    <a href="meetdog2.html?id=3" class="dog-button">Meet Bear</a>
+                </div>
+            </div>
+
+            <!-- Dog 4 -->
+            <div class="dog-card" data-category="adult small">
+                <div class="dog-image">
+                    <img src="assets/images/dog/American_Hairless_Terrier.jpg" alt="American Hairless Terrier">
+                </div>
+                <div class="dog-content">
+                    <h3>Pepper</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> Hairless Terrier</span>
+                        <span><i class="fa fa-venus-mars"></i> Female</span>
+                        <span><i class="fa fa-birthday-cake"></i> 2 years</span>
+                    </div>
+                    <p class="dog-description">Pepper is full of personality and loves to be the center of attention. She's hypoallergenic too!</p>
+                    <a href="meetdog2.html?id=4" class="dog-button">Meet Pepper</a>
+                </div>
+            </div>
+
+            <!-- Dog 5 -->
+            <div class="dog-card" data-category="senior small">
+                <div class="dog-image">
+                    <img src="assets/images/dog/Australian_Terrier_adult_male.jpg" alt="Australian Terrier">
+                    <span class="dog-badge senior">Senior</span>
+                </div>
+                <div class="dog-content">
+                    <h3>Charlie</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> Australian Terrier</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 10 years</span>
+                    </div>
+                    <p class="dog-description">Charlie is a sweet senior who enjoys leisurely walks and naps in the sun. Perfect companion for quiet homes.</p>
+                    <a href="meetdog2.html?id=5" class="dog-button">Meet Charlie</a>
+                </div>
+            </div>
+
+            <!-- Dog 6 -->
+            <div class="dog-card" data-category="adult small">
+                <div class="dog-image">
+                    <img src="assets/images/dog/bichon.jpg" alt="Bichon Frise">
+                </div>
+                <div class="dog-content">
+                    <h3>Cotton</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> Bichon Frise</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 5 years</span>
+                    </div>
+                    <p class="dog-description">Cotton is as soft as his name suggests! He loves playing fetch and cuddling with his humans.</p>
+                    <a href="meetdog2.html?id=6" class="dog-button">Meet Cotton</a>
+                </div>
+            </div>
+
+            <!-- Dog 7 -->
+            <div class="dog-card" data-category="adult large special">
+                <div class="dog-image">
+                    <img src="assets/images/dog/Black-Tan-Coonhound.jpg" alt="Black and Tan Coonhound">
+                    <span class="dog-badge special">Special Needs</span>
+                </div>
+                <div class="dog-content">
+                    <h3>Ranger</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> Coonhound</span>
+                        <span><i class="fa fa-venus-mars"></i> Male</span>
+                        <span><i class="fa fa-birthday-cake"></i> 3 years</span>
+                    </div>
+                    <p class="dog-description">Ranger is partially blind but doesn't let that slow him down. He's incredibly sweet and adapts well.</p>
+                    <a href="meetdog2.html?id=7" class="dog-button">Meet Ranger</a>
+                </div>
+            </div>
+
+            <!-- Dog 8 -->
+            <div class="dog-card" data-category="puppy large">
+                <div class="dog-image">
+                    <img src="assets/images/dog/Standing_Bernese_Mountain_Dog_Female_(cropped).jpg" alt="Bernese Mountain Dog">
+                    <span class="dog-badge new">New</span>
+                </div>
+                <div class="dog-content">
+                    <h3>Daisy</h3>
+                    <div class="dog-meta">
+                        <span><i class="fa fa-paw"></i> Bernese Mountain</span>
+                        <span><i class="fa fa-venus-mars"></i> Female</span>
+                        <span><i class="fa fa-birthday-cake"></i> 8 months</span>
+                    </div>
+                    <p class="dog-description">Daisy is a fluffy ball of energy who loves everyone she meets. She'll grow into a beautiful large dog.</p>
+                    <a href="meetdog2.html?id=8" class="dog-button">Meet Daisy</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Enhanced Adoption Process Section ***** -->
+    <section class="adoption-process">
+        <div class="adoption-section-title">
+            <h2>Our Adoption <em>Process</em></h2>
+            <p>We make the adoption process simple and straightforward to ensure the best matches between dogs and families. Follow these five easy steps to find your perfect companion.</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <!-- Step 1 -->
+            <div class="timeline-step">
+                <div class="step-number">1</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="step-title">Browse Dogs</h3>
+                    <p class="step-description">
+                        View our <span class="highlight">available dogs</span> online or visit our shelter to meet them in person. Take your time to find the right match for your lifestyle and preferences.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="timeline-step">
+                <div class="step-number">2</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="step-title">Application</h3>
+                    <p class="step-description">
+                        Complete our comprehensive <span class="highlight">adoption application</span> form. This helps us understand your living situation, experience with pets, and what you're looking for in a companion.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="timeline-step">
+                <div class="step-number">3</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="step-title">Meet & Greet</h3>
+                    <p class="step-description">
+                        Schedule a <span class="highlight">personal meeting</span> with the dog you're interested in. We'll facilitate the introduction and observe how you and the dog interact together.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="timeline-step">
+                <div class="step-number">4</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="step-title">Home Visit</h3>
+                    <p class="step-description">
+                        For certain dogs, we conduct a <span class="highlight">home assessment</span> to ensure your living environment is safe and suitable for their specific needs and temperament.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="timeline-step">
+                <div class="step-number">5</div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="step-title">Welcome Home</h3>
+                    <p class="step-description">
+                        Complete the final paperwork, pay the <span class="highlight">adoption fee</span>, and take your new best friend home! We provide ongoing support and training resources.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- ***** Footer Start ***** -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p>Copyright &copy; 2025 Pawfect Match</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="assets/js/jquery-2.1.0.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="assets/js/popper.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+
+    <!-- Plugins -->
+    <script src="assets/js/scrollreveal.min.js"></script>
+    <script src="assets/js/waypoints.min.js"></script>
+    <script src="assets/js/jquery.counterup.min.js"></script>
+    <script src="assets/js/imgfix.min.js"></script> 
+    <script src="assets/js/mixitup.js"></script> 
+    <script src="assets/js/accordions.js"></script>
+    
+    <!-- Global Init -->
+    <script src="assets/js/custom.js"></script>
+    
+    <script>
+        // Preloader
+        $(window).on('load', function() {
+            $('#js-preloader').fadeOut('slow', function() {
+                $(this).remove();
+            });
+        });
+
+        $('a[href^="#"]').on('click', function(event) {
+            var target = $(this.getAttribute('href'));
+            if (target.length && target[0]) {
+                event.preventDefault();
+                $('html, body').stop().animate({
+                    scrollTop: target.offset().top - 100
+                }, 1000);
+            }
+        });
+
+        // Header background change on scroll
+        $(window).scroll(function() {
+            var scroll = $(window).scrollTop();
+            if (scroll >= 50) {
+                $('.header-area').addClass('scrolled');
+            } else {
+                $('.header-area').removeClass('scrolled');
+            }
+        });
+
+
+        // Mobile menu toggle
+        $('.menu-toggle').on('click', function() {
+            $('.mobile-nav').toggleClass('active');
+            $(this).find('i').toggleClass('fa-bars fa-times');
+        });
+
+        // Card hover effects
+        $('.dog-card').hover(
+            function() {
+                $(this).addClass('hovered');
+            },
+            function() {
+                $(this).removeClass('hovered');
+            }
+        );
+
+        // Enhanced scroll animations for adoption process
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const timelineSteps = document.querySelectorAll('.timeline-step');
+        
+        const stepObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        timelineSteps.forEach(step => {
+            stepObserver.observe(step);
+        });
+
+        // Add interactive hover effects
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const timelineStep = this.closest('.timeline-step');
+                const stepNumber = timelineStep.querySelector('.step-number');
+                
+                // Enhanced card animation
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+                
+                // Number scale effect
+                if (stepNumber) {
+                    stepNumber.style.transform = 'translate(-50%, -50%) scale(1.1)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const timelineStep = this.closest('.timeline-step');
+                const stepNumber = timelineStep.querySelector('.step-number');
+                
+                // Reset animations
+                this.style.transform = '';
+                
+                if (stepNumber) {
+                    stepNumber.style.transform = 'translate(-50%, -50%)';
+                }
+            });
+        });
+
+        // Progressive loading animation
+        window.addEventListener('load', () => {
+            const container = document.querySelector('.timeline-container');
+            container.classList.add('loading');
+            
+            setTimeout(() => {
+                container.classList.remove('loading');
+            }, 2000);
+        });
+
+$(window).scroll(function() {
+    var scroll = $(window).scrollTop();
+    if (scroll >= 50) {
+        $('.header-area').addClass('background-header');
+    } else {
+        $('.header-area').removeClass('background-header');
+    }
+});
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', revealOnScroll);
+    </script>
+</body>
+
+</html>

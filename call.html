@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Rescue - PawfectMatch</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <style>
+        /* Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            background-color: #fff;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 80px;
+            background: rgba(250,250,250,0.99);
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-area .main-nav {
+            min-height: 80px;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .header-area .main-nav .logo {
+            line-height: 80px;
+            color: #232d39;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .header-area .main-nav .logo em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .header-area .main-nav .nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-area .main-nav .nav li {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .header-area .main-nav .nav li a {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: #232d39;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            height: 40px;
+            line-height: 40px;
+            letter-spacing: 1px;
+        }
+
+        .header-area .main-nav .nav li a:hover {
+            color: #ed563b;
+        }
+
+        .header-area .main-nav .nav li:last-child a {
+            display: inline-block;
+            font-size: 13px;
+            padding: 11px 17px;
+            background-color: #ed563b;
+            color: #fff;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0px;
+            text-transform: uppercase;
+            transition: all .3s;
+            height: auto;
+            line-height: 20px;
+            border-radius: 3px;
+        }
+
+        .header-area .main-nav .nav li:last-child a:hover {
+            background-color: #f9735b;
+        }
+
+        /* Hero Section */
+        .emergency-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/emergency-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .emergency-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .emergency-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .emergency-hero h1 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .emergency-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Emergency Content */
+        .emergency-content {
+            padding: 80px 0;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #7a7a7a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .emergency-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .emergency-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .emergency-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #ed563b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+        }
+
+        .emergency-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 15px;
+        }
+
+        .emergency-card p {
+            font-size: 14px;
+            color: #7a7a7a;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .phone-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ed563b;
+            margin: 20px 0;
+            display: block;
+        }
+
+        /* Emergency Info Section */
+        .emergency-info {
+            background: linear-gradient(135deg, #ed563b 0%, #ff6b4a 100%);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .info-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .info-card h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: white;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .info-card ul li:before {
+            content: '\f00c';
+            font-family: 'FontAwesome';
+            position: absolute;
+            left: 0;
+            color: white;
+        }
+
+        /* What to Do Section */
+        .steps-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .steps-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            display: flex;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: #ed563b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .step-content h3 {
+            font-size: 20px;
+            color: #232d39;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            font-size: 14px;
+            color: #7a7a7a;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #232d39;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .emergency-hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-area .main-nav {
+                padding: 0 20px;
+            }
+
+            .header-area .main-nav .logo {
+                font-size: 24px;
+            }
+
+            .emergency-hero {
+                height: 300px;
+            }
+
+            .emergency-hero h1 {
+                font-size: 30px;
+            }
+
+            .emergency-hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .phone-number {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .emergency-hero {
+                height: 250px;
+                margin-top: 60px;
+            }
+
+            .emergency-content, .emergency-info, .steps-section {
+                padding: 60px 0;
+            }
+
+            .emergency-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-item {
+                flex-direction: column;
+            }
+
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-area">
+        <div class="main-nav">
+            <a href="index.html" class="logo">
+                Pawfect<em>Match</em>
+            </a>
+            <ul class="nav">
+                <li><a href="index.html#top">Home</a></li>
+                <li><a href="index.html#features">About</a></li>
+                <li><a href="index.html#our-classes">Adoption</a></li>
+                <li><a href="index.html#donate">Donate</a></li>
+                <li><a href="index.html#contact-us">Contact</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="emergency-hero">
+        <div class="emergency-hero-content">
+            <h1>Emergency <em>Rescue</em></h1>
+            <p>If you've found an injured or abandoned animal, we're here to help. Our 24/7 rescue team is ready to respond to emergencies and provide care for animals in need.</p>
+        </div>
+    </section>
+
+    <!-- Emergency Content -->
+    <section class="emergency-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>How We Can <em>Help</em></h2>
+                <p>Our emergency rescue services are available around the clock to assist animals in distress.</p>
+            </div>
+
+            <div class="emergency-grid">
+                <div class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fa fa-ambulance"></i>
+                    </div>
+                    <h3>Emergency Response</h3>
+                    <p>Our mobile rescue units can be dispatched immediately to assist injured or trapped animals in your area.</p>
+                    <span class="phone-number">1-800-555-1234</span>
+                </div>
+
+                <div class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fa fa-medkit"></i>
+                    </div>
+                    <h3>Medical Emergency</h3>
+                    <p>If you've found an animal needing urgent veterinary care, we can connect you with our network of emergency vets.</p>
+                    <span class="phone-number">1-800-555-5678</span>
+                </div>
+
+                <div class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fa fa-home"></i>
+                    </div>
+                    <h3>Abandoned Animals</h3>
+                    <p>Report abandoned pets or stray animals in need of shelter and care. We'll arrange safe pickup and housing.</p>
+                    <span class="phone-number">1-800-555-9012</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Info Section -->
+    <section class="emergency-info">
+        <div class="container">
+            <div class="section-title">
+                <h2>When to Call Emergency <em style="color: white;">Rescue</em></h2>
+                <p style="color: rgba(255,255,255,0.8);">These situations require immediate attention from our rescue team.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Medical Emergencies</h3>
+                    <ul>
+                        <li>Visible injuries or bleeding</li>
+                        <li>Difficulty breathing</li>
+                        <li>Unconsciousness</li>
+                        <li>Suspected poisoning</li>
+                        <li>Severe limping or inability to walk</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Dangerous Situations</h3>
+                    <ul>
+                        <li>Animal trapped in hazardous location</li>
+                        <li>Animal hit by vehicle</li>
+                        <li>Animal in extreme weather conditions</li>
+                        <li>Aggressive or frightened animal needing safe capture</li>
+                        <li>Wildlife in urban areas needing relocation</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Abandonment Cases</h3>
+                    <ul>
+                        <li>Pets left tied up or in boxes</li>
+                        <li>Multiple animals abandoned together</li>
+                        <li>Very young animals without mother</li>
+                        <li>Animals left in vehicles</li>
+                        <li>Suspected animal cruelty cases</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What to Do Section -->
+    <section class="steps-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>What to Do While <em>Waiting</em> for Help</h2>
+                <p>Follow these steps to keep the animal safe until our team arrives.</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Assess the Situation Safely</h3>
+                        <p>Approach carefully and observe from a distance first. Don't put yourself in danger. Injured animals may bite or scratch out of fear or pain.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Contain the Animal if Possible</h3>
+                        <p>If safe to do so, contain the animal in a carrier, box, or enclosed area. Use blankets or towels to handle injured animals gently.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Provide Basic First Aid</h3>
+                        <p>Stop bleeding with clean cloth pressure. Keep the animal warm and quiet. Don't give food or water unless advised by our team.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Prepare Information for Rescuers</h3>
+                        <p>Note the exact location, animal's condition, and any hazards. Take photos if possible. Be ready to guide our team to the location.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PawfectMatch. All Rights Reserved. | <a href="#" style="color: #ed563b;">Privacy Policy</a> | <a href="#" style="color: #ed563b;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            } else {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

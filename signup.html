@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - PawfectMatch</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <style>
+        /* Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            background-color: #fff;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 80px;
+            background: rgba(250,250,250,0.99);
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-area .main-nav {
+            min-height: 80px;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .header-area .main-nav .logo {
+            line-height: 80px;
+            color: #232d39;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .header-area .main-nav .logo em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .header-area .main-nav .nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-area .main-nav .nav li {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .header-area .main-nav .nav li a {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: #232d39;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            height: 40px;
+            line-height: 40px;
+            letter-spacing: 1px;
+        }
+
+        .header-area .main-nav .nav li a:hover {
+            color: #ed563b;
+        }
+
+        .header-area .main-nav .nav li:last-child a {
+            display: inline-block;
+            font-size: 13px;
+            padding: 11px 17px;
+            background-color: #ed563b;
+            color: #fff;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0px;
+            text-transform: uppercase;
+            transition: all .3s;
+            height: auto;
+            line-height: 20px;
+            border-radius: 3px;
+        }
+
+        .header-area .main-nav .nav li:last-child a:hover {
+            background-color: #f9735b;
+        }
+
+        /* Main Content Styles */
+        .signup-section {
+            background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding: 120px 0 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .signup-container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .signup-left {
+            background: linear-gradient(135deg, #ed563b 0%, #ff6b4a 100%);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .signup-left h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .signup-left h2 em {
+            font-style: normal;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .signup-left p {
+            font-size: 16px;
+            line-height: 28px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .signup-left .features {
+            text-align: left;
+        }
+
+        .signup-left .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .signup-left .feature-item .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .signup-left .feature-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .signup-right {
+            padding: 60px 40px;
+        }
+
+        .signup-form h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .signup-form .subtitle {
+            font-size: 14px;
+            color: #7a7a7a;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #232d39;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 0 15px;
+            font-size: 14px;
+            color: #232d39;
+            background: #fff;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ed563b;
+            box-shadow: 0 0 0 3px rgba(237, 86, 59, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            height: auto;
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .checkbox-group label {
+            font-size: 12px;
+            line-height: 18px;
+            margin-bottom: 0;
+            text-transform: none;
+            letter-spacing: normal;
+            font-weight: 400;
+        }
+
+        .checkbox-group a {
+            color: #ed563b;
+            font-weight: 500;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-btn {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(145deg, #ed563b, #ff6b4a);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 25px;
+        }
+
+        .signup-btn:hover {
+            background: linear-gradient(145deg, #ff6b4a, #ed563b);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(237, 86, 59, 0.3);
+        }
+
+        .signup-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 14px;
+            color: #7a7a7a;
+        }
+
+        .login-link a {
+            color: #ed563b;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Loading and Error States */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            color: #ed563b;
+        }
+
+        .error-message {
+            background: #ffe6e6;
+            color: #d63031;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success-message {
+            background: #e6ffe6;
+            color: #00b894;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-area .main-nav {
+                padding: 0 20px;
+            }
+
+            .header-area .main-nav .logo {
+                font-size: 24px;
+            }
+
+            .header-area .main-nav .nav {
+                display: none;
+            }
+
+            .signup-container {
+                grid-template-columns: 1fr;
+                margin: 20px;
+            }
+
+            .signup-left {
+                padding: 40px 30px;
+            }
+
+            .signup-left h2 {
+                font-size: 28px;
+            }
+
+            .signup-right {
+                padding: 40px 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .signup-form h3 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signup-section {
+                padding: 100px 0 40px;
+            }
+
+            .signup-left {
+                padding: 30px 20px;
+            }
+
+            .signup-right {
+                padding: 30px 20px;
+            }
+
+            .signup-form h3 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-area">
+        <div class="main-nav">
+            <a href="index.html" class="logo">
+                Pawfect<em>Match</em>
+            </a>
+            <ul class="nav">
+                <li><a href="index.html#top">Home</a></li>
+                <li><a href="index.html#features">About</a></li>
+                <li><a href="index.html#our-classes">Adoption</a></li>
+                <li><a href="index.html#donate">Donate</a></li>
+                <li><a href="index.html#contact-us">Contact</a></li>
+                <li><a href="login.html">Sign in</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Sign Up Section -->
+    <section class="signup-section">
+        <div class="container">
+            <div class="signup-container">
+                <div class="signup-left">
+                    <h2>Join <em>Pawfect</em>Match</h2>
+                    <p>Connect with loving pets in need of forever homes. Create your account to start your journey of finding the perfect companion.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="icon">🐾</div>
+                            <span>Browse thousands of pets</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="icon">❤️</div>
+                            <span>Advanced matching system</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="icon">🏠</div>
+                            <span>Find your perfect companion</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="icon">🤝</div>
+                            <span>Connect with shelters</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="signup-right">
+                    <form class="signup-form" id="signupForm">
+                        <h3>Create Account</h3>
+                        <p class="subtitle">Fill in your details to get started</p>
+
+                        <div class="error-message" id="errorMessage"></div>
+                        <div class="success-message" id="successMessage"></div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" placeholder="Create a password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userType">I am a</label>
+                            <select id="userType" name="userType" required>
+                                <option value="">Select your role</option>
+                                <option value="adopter">Pet Adopter</option>
+                                <option value="volunteer">Volunteer</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="#" onclick="alert('Terms & Conditions would be displayed here')">Terms & Conditions</a> and <a href="#" onclick="alert('Privacy Policy would be displayed here')">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="loading" id="loading">Creating your account...</div>
+
+                        <button type="submit" class="signup-btn" id="signupBtn">Create Account</button>
+
+                        <div class="login-link">
+                            Already have an account? <a href="login.html">Sign In</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Get form elements
+        const signupForm = document.getElementById('signupForm');
+        const signupBtn = document.getElementById('signupBtn');
+        const loading = document.getElementById('loading');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        // Helper functions
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+            console.error('Error:', message);
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            console.log('Success:', message);
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        function setLoading(isLoading) {
+            if (isLoading) {
+                loading.style.display = 'block';
+                signupBtn.disabled = true;
+                signupBtn.textContent = 'Creating Account...';
+            } else {
+                loading.style.display = 'none';
+                signupBtn.disabled = false;
+                signupBtn.textContent = 'Create Account';
+            }
+        }
+
+        // Form submission handling
+        signupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideMessages();
+            
+            console.log('Form submission started');
+            
+            const formData = new FormData(this);
+            const userData = {
+                firstName: formData.get('firstName').trim(),
+                lastName: formData.get('lastName').trim(),
+                email: formData.get('email').trim(),
+                phone: formData.get('phone').trim(),
+                password: formData.get('password'),
+                confirmPassword: formData.get('confirmPassword'),
+                userType: formData.get('userType')
+            };
+            
+            console.log('Form data collected:', {
+                ...userData,
+                password: '[HIDDEN]',
+                confirmPassword: '[HIDDEN]'
+            });
+            
+            // Basic validation
+            if (userData.password !== userData.confirmPassword) {
+                showError('Passwords do not match!');
+                return;
+            }
+            
+            if (userData.password.length < 6) {
+                showError('Password must be at least 6 characters long!');
+                return;
+            }
+
+            if (!userData.firstName || !userData.lastName || !userData.email || !userData.phone || !userData.userType) {
+                showError('Please fill in all required fields!');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(userData.email)) {
+                showError('Please enter a valid email address!');
+                return;
+            }
+            
+            // Terms checkbox validation
+            const termsCheckbox = document.getElementById('terms');
+            if (!termsCheckbox.checked) {
+                showError('Please accept the Terms & Conditions and Privacy Policy!');
+                return;
+            }
+            
+            setLoading(true);
+            
+            try {
+                console.log('Sending data to server...');
+                
+                // Send data to PHP handler
+                const response = await fetch('handlers/signup_handler.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.json();
+                console.log('Server response:', result);
+
+                if (result.success) {
+                    showSuccess(result.message + ' Redirecting to login...');
+                    
+                    // Reset form
+                    signupForm.reset();
+                    
+                    // Redirect to login page after 3 seconds
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 3000);
+                } else {
+                    showError(result.message);
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Network error. Please check your connection and try again.');
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            } else {
+                header.style.background = 'rgba(250,250,250,0.99)';
+                header.style.boxShadow = '0px 0px 10px rgba(0,0,0,0.15)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Adoption application form for Pawfect Match">
+    <meta name="author" content="">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <title>Adoption Application - Pawfect Match</title>
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <style>
+        /* Adoption Form Specific Styles */
+
+        /* Logo color - change from white to black */
+        .header-area .main-nav .logo {
+            line-height: 80px;
+            color: #232d39;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            float: left;
+            -webkit-transition: all 0.3s ease 0s;
+            -moz-transition: all 0.3s ease 0s;
+            -o-transition: all 0.3s ease 0s;
+            transition: all 0.3s ease 0s;
+        }
+
+        /* Navigation links color - change from white to black */
+        .header-area .main-nav .nav li a {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: #232d39;
+            text-transform: uppercase;
+            -webkit-transition: all 0.3s ease 0s;
+            -moz-transition: all 0.3s ease 0s;
+            -o-transition: all 0.3s ease 0s;
+            transition: all 0.3s ease 0s;
+            height: 40px;
+            line-height: 40px;
+            border: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* Optional: Add background to header for better visibility */
+        .header-area {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            right: 0px;
+            z-index: 100;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            -webkit-transition: all .5s ease 0s;
+            -moz-transition: all .5s ease 0s;
+            -o-transition: all .5s ease 0s;
+            transition: all .5s ease 0s;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Keep the existing background-header styles (after scrolling) unchanged */
+        .background-header .logo,
+        .background-header .main-nav .nav li a {
+            color: #232d39!important;
+        }
+
+        .adoption-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/images/dogs-hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .adoption-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .adoption-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .adoption-hero h1 em {
+            font-style: normal;
+            color: #ed563b;
+        }
+
+        .adoption-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .adoption-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px 80px;
+            position: relative;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #232d39;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 em {
+            font-style: normal;
+            color: #ed563b;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #7a7a7a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .adoption-form {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: visible;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            overflow: visible;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #232d39;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-group label.required:after {
+            content: " *";
+            color: #ed563b;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e1e1e1;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background-color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        select.form-control {
+            height: auto;
+            min-height: 44px;
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="%23666" d="M2 0L0 2h4zm0 5L0 3h4z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px;
+            padding-right: 40px;
+        }
+
+        select.form-control option {
+            padding: 10px;
+            font-size: 14px;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .form-control:focus,
+        select.form-control:focus {
+            border-color: #ed563b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(237, 86, 59, 0.1);
+            z-index: 2;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+            overflow: visible;
+        }
+
+        .form-col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 250px;
+            overflow: visible;
+        }
+
+        .dog-info {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dog-info-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .dog-info-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dog-info-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #232d39;
+            margin-bottom: 5px;
+        }
+
+        .dog-info-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .dog-info-meta span {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #7a7a7a;
+        }
+
+        .dog-info-meta i {
+            margin-right: 5px;
+            color: #ed563b;
+        }
+
+        .checkbox-group {
+            margin-top: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #7a7a7a;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            margin-right: 10px;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #ed563b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff6b4a;
+        }
+
+        .form-note {
+            font-size: 13px;
+            color: #7a7a7a;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* Loading spinner styles */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ed563b;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Message styles */
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+        }
+
+        .alert-danger {
+            color: #a94442;
+            background-color: #f2dede;
+            border-color: #ebccd1;
+        }
+
+        .alert-success {
+            color: #3c763d;
+            background-color: #dff0d8;
+            border-color: #d6e9c6;
+        }
+
+        /* Success Popup Styles */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .popup-icon {
+            font-size: 64px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+
+        .popup-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #232d39;
+        }
+
+        .popup-message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .popup-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ed563b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .popup-btn:hover {
+            background-color: #ff6b4a;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .adoption-hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .adoption-hero {
+                height: 300px;
+            }
+
+            .adoption-hero h1 {
+                font-size: 30px;
+            }
+
+            .adoption-hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .adoption-form {
+                padding: 30px;
+            }
+
+            .dog-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .dog-info-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            select.form-control {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .adoption-hero {
+                height: 250px;
+                margin-top: 60px;
+            }
+
+            .form-col {
+                flex: 0 0 100%;
+            }
+
+            .dog-info-image {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+    
+<body>
+    
+    <!-- ***** Preloader Start ***** -->
+    <div id="js-preloader" class="js-preloader">
+      <div class="preloader-inner">
+        <span class="dot"></span>
+        <div class="dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+    <!-- ***** Preloader End ***** -->
+    
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="index.html" class="logo">Pawfect<em> match</em></a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li><a href="index.html#top">Home</a></li>
+                            <li><a href="index.html#features">About</a></li>
+                            <li><a href="index.html#our-classes">Adoption</a></li>
+                            <li><a href="index.html#donate">Donate</a></li>
+                            <li><a href="index.html#contact-us">Contact</a></li> 
+                            <li class="main-button"><a href="signup.html">Sign Up</a></li>
+                        </ul>        
+                        <a class="menu-trigger">
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ***** Header Area End ***** -->
+
+    <!-- ***** Adoption Hero Section ***** -->
+    <section class="adoption-hero">
+        <div class="adoption-hero-content">
+            <h1>Adoption <em>Application</em></h1>
+            <p>Thank you for considering giving a loving home to one of our dogs. Please fill out this form to start the adoption process.</p>
+        </div>
+    </section>
+
+    <!-- ***** Adoption Form Section ***** -->
+    <section class="adoption-container">
+        <div class="section-title">
+            <h2>Adoption <em>Application</em> Form</h2>
+            <p>All fields marked with an asterisk (*) are required. We'll review your application and contact you within 2-3 business days.</p>
+        </div>
+
+        <div class="adoption-form">
+            <!-- Status Messages -->
+            <?php if (isset($_GET['status'])): ?>
+                <div class="alert <?php echo $_GET['status'] === 'success' ? 'alert-success' : 'alert-danger'; ?>">
+                    <?php
+                    if ($_GET['status'] === 'success') {
+                        echo 'Application submitted successfully! We will contact you soon.';
+                    } else {
+                        echo 'There was an error submitting your application. Please try again.';
+                    }
+                    ?>
+                </div>
+            <?php endif; ?>
+
+            <!-- Dog Information -->
+            <div class="dog-info">
+                <div class="dog-info-image">
+                    <img id="dog-image" src="assets/images/dog/Afghan_dog.jpg" alt="Dog for adoption">
+                </div>
+                <div class="dog-info-content">
+                    <h3 id="dog-name">Max</h3>
+                    <div class="dog-info-meta" id="dog-meta">
+                        <span><i class="fa fa-paw"></i> <span id="dog-breed">Afghan Hound</span></span>
+                        <span><i class="fa fa-venus-mars"></i> <span id="dog-gender">Male</span></span>
+                        <span><i class="fa fa-birthday-cake"></i> <span id="dog-age">3 years</span></span>
+                    </div>
+                    <p id="dog-description">Max is a gentle soul who loves long walks and cuddles on the couch. He's great with kids and other dogs.</p>
+                </div>
+            </div>
+
+            <form id="adoptionForm" action="submit_adoption.php" method="POST">
+                <input type="hidden" id="dog-id" name="dog_id" value="1">
+                
+                <h3>Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="first-name" class="required">First Name</label>
+                            <input type="text" id="first-name" name="first_name" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="last-name" class="required">Last Name</label>
+                            <input type="text" id="last-name" name="last_name" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address" class="required">Street Address</label>
+                    <input type="text" id="address" name="address" class="form-control" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="city" class="required">City</label>
+                            <input type="text" id="city" name="city" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="state" class="required">State</label>
+                            <input type="text" id="state" name="state" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="zip" class="required">ZIP Code</label>
+                            <input type="text" id="zip" name="zip" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Home & Family</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="housing" class="required">Housing Type</label>
+                            <select id="housing" name="housing" class="form-control" required>
+                                <option value="">Select...</option>
+                                <option value="own">Own</option>
+                                <option value="rent">Rent</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="landlord" id="landlord-label" style="display:none;">Landlord Name & Phone</label>
+                            <input type="text" id="landlord" name="landlord" class="form-control" style="display:none;" placeholder="Landlord name & phone">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="family-members" class="required">Number of Family Members</label>
+                            <input type="number" id="family-members" name="family_members" class="form-control" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="children-ages">Children's Ages (if applicable)</label>
+                            <input type="text" id="children-ages" name="children_ages" class="form-control" placeholder="e.g. 5, 8, 12">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="current-pets">Current Pets (if any)</label>
+                    <textarea id="current-pets" name="current_pets" class="form-control" placeholder="Please list types, breeds, ages, and if they are spayed/neutered"></textarea>
+                </div>
+
+                <h3>About Your Lifestyle</h3>
+                <div class="form-group">
+                    <label for="work-schedule" class="required">Work Schedule</label>
+                    <textarea id="work-schedule" name="work_schedule" class="form-control" required placeholder="How many hours are you typically away from home? Who will care for the dog when you're away?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exercise-plan" class="required">Exercise Plan</label>
+                    <textarea id="exercise-plan" name="exercise_plan" class="form-control" required placeholder="How will you ensure the dog gets enough exercise?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience" class="required">Previous Dog Experience</label>
+                    <textarea id="experience" name="experience" class="form-control" required placeholder="Tell us about your experience with dogs"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="why-adopt" class="required">Why do you want to adopt this dog?</label>
+                    <textarea id="why-adopt" name="why_adopt" class="form-control" required></textarea>
+                </div>
+
+                <h3>References</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="reference1" class="required">Reference #1 (Name & Phone)</label>
+                            <input type="text" id="reference1" name="reference1" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="reference2" class="required">Reference #2 (Name & Phone)</label>
+                            <input type="text" id="reference2" name="reference2" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="veterinarian">Veterinarian Reference (Name & Phone)</label>
+                    <input type="text" id="veterinarian" name="veterinarian" class="form-control" placeholder="If you currently have pets">
+                </div>
+
+                <h3>Additional Information</h3>
+                <div class="form-group">
+                    <label for="additional-info">Anything else you'd like us to know?</label>
+                    <textarea id="additional-info" name="additional_info" class="form-control"></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agree_terms" required> I understand that completing this application does not guarantee adoption and that Pawfect Match reserves the right to deny any application.
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agree_homevisit" required> I agree to a home visit prior to adoption if requested by Pawfect Match.
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agree_followup" required> I agree to follow-up contact from Pawfect Match to ensure the dog is adjusting well.
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitButton">Submit Application</button>
+
+                <!-- Loading indicator -->
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Submitting your application...</p>
+                </div>
+
+                <p class="form-note">By submitting this form, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>. We will never share your information with third parties without your consent.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Success Popup -->
+    <div id="successPopup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-icon">✓</div>
+            <h2 class="popup-title">Application Submitted Successfully!</h2>
+            <p class="popup-message">Thank you for your adoption application. We have received your information and will review it within 2-3 business days.</p>
+            <a href="index.html" class="popup-btn">Exit to Home</a>
+        </div>
+    </div>
+
+    <!-- ***** Footer Start ***** -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p>Copyright &copy; 2025 Pawfect Match</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="assets/js/jquery-2.1.0.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="assets/js/popper.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+
+    <!-- Plugins -->
+    <script src="assets/js/scrollreveal.min.js"></script>
+    <script src="assets/js/waypoints.min.js"></script>
+    <script src="assets/js/jquery.counterup.min.js"></script>
+    <script src="assets/js/imgfix.min.js"></script> 
+    <script src="assets/js/mixitup.js"></script> 
+    <script src="assets/js/accordions.js"></script>
+    
+    <!-- Global Init -->
+    <script src="assets/js/custom.js"></script>
+
+    <!-- Adoption Form Script -->
+    <script>
+        // Handle housing type change to show/hide landlord field
+        document.getElementById('housing').addEventListener('change', function() {
+            const landlordLabel = document.getElementById('landlord-label');
+            const landlordInput = document.getElementById('landlord');
+            
+            if (this.value === 'rent') {
+                landlordLabel.style.display = 'block';
+                landlordInput.style.display = 'block';
+                landlordInput.required = true;
+            } else {
+                landlordLabel.style.display = 'none';
+                landlordInput.style.display = 'none';
+                landlordInput.required = false;
+            }
+        });
+
+        // Get dog information from URL parameters and populate the form
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dogId = urlParams.get('id');
+            
+            const dogs = {
+                '1': {
+                    name: 'Max',
+                    breed: 'Afghan Hound',
+                    gender: 'Male',
+                    age: '3 years',
+                    description: 'Max is a gentle soul who loves long walks and cuddles on the couch. He\'s great with kids and other dogs.',
+                    image: 'assets/images/dog/Afghan_dog.jpg'
+                },
+                '2': {
+                    name: 'Luna',
+                    breed: 'American Akita',
+                    gender: 'Female',
+                    age: '6 months',
+                    description: 'Luna is a playful puppy with lots of energy. She\'s smart and eager to learn new tricks.',
+                    image: 'assets/images/dog/akita-americano.jpg'
+                },
+                '3': {
+                    name: 'Bear',
+                    breed: 'Alaskan Malamute',
+                    gender: 'Male',
+                    age: '4 years',
+                    description: 'Bear is a gentle giant who loves snow and cold weather. He\'s very loyal and protective of his family.',
+                    image: 'assets/images/dog/Alaskan_Malamute.jpg'
+                },
+                '4': {
+                    name: 'Pepper',
+                    breed: 'Hairless Terrier',
+                    gender: 'Female',
+                    age: '2 years',
+                    description: 'Pepper is full of personality and loves to be the center of attention. She\'s hypoallergenic too!',
+                    image: 'assets/images/dog/American_Hairless_Terrier.jpg'
+                },
+                '5': {
+                    name: 'Charlie',
+                    breed: 'Australian Terrier',
+                    gender: 'Male',
+                    age: '10 years',
+                    description: 'Charlie is a sweet senior who enjoys leisurely walks and naps in the sun. Perfect companion for quiet homes.',
+                    image: 'assets/images/dog/Australian_Terrier_adult_male.jpg'
+                },
+                '6': {
+                    name: 'Cotton',
+                    breed: 'Bichon Frise',
+                    gender: 'Male',
+                    age: '5 years',
+                    description: 'Cotton is as soft as his name suggests! He loves playing fetch and cuddling with his humans.',
+                    image: 'assets/images/dog/bichon.jpg'
+                },
+                '7': {
+                    name: 'Ranger',
+                    breed: 'Coonhound',
+                    gender: 'Male',
+                    age: '3 years',
+                    description: 'Ranger is partially blind but doesn\'t let that slow him down. He\'s incredibly sweet and adapts well.',
+                    image: 'assets/images/dog/Black-Tan-Coonhound.jpg'
+                },
+                '8': {
+                    name: 'Daisy',
+                    breed: 'Bernese Mountain',
+                    gender: 'Female',
+                    age: '8 months',
+                    description: 'Daisy is a fluffy ball of energy who loves everyone she meets. She\'ll grow into a beautiful large dog.',
+                    image: 'assets/images/dog/Standing_Bernese_Mountain_Dog_Female_(cropped).jpg'
+                }
+            };
+
+            if (dogId && dogs[dogId]) {
+                const dog = dogs[dogId];
+                document.getElementById('dog-id').value = dogId;
+                document.getElementById('dog-name').textContent = dog.name;
+                document.getElementById('dog-breed').textContent = dog.breed;
+                document.getElementById('dog-gender').textContent = dog.gender;
+                document.getElementById('dog-age').textContent = dog.age;
+                document.getElementById('dog-description').textContent = dog.description;
+                document.getElementById('dog-image').src = dog.image;
+                document.getElementById('dog-image').alt = dog.name;
+            }
+
+            // Check for success parameter in URL
+            if (urlParams.has('status') && urlParams.get('status') === 'success') {
+                document.getElementById('successPopup').style.display = 'flex';
+            }
+
+            // Smooth scrolling for anchor links
+            $('a[href*="#"]').on('click', function(e) {
+                e.preventDefault();
+                
+                $('html, body').animate(
+                    {
+                        scrollTop: $($(this).attr('href')).offset().top - 100,
+                    },
+                    500,
+                    'linear'
+                );
+            });
+        });
+
+        // Form validation before submission
+        document.getElementById('adoptionForm').addEventListener('submit', function(e) {
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(function(field) {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#dc3545';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#e1e1e1';
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+                return false;
+            }
+
+            // Show loading indicator
+            document.getElementById('submitButton').style.display = 'none';
+            document.getElementById('loadingIndicator').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
